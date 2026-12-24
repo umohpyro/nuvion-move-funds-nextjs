@@ -2,6 +2,8 @@
 
 A Next.js (App Router, TypeScript) demo marketplace that runs every scenario from the guide [Send within Nuvion](https://docs.nuvion.co/guides/send-within-nuvion) against the Nuvion sandbox. Each scenario has its own page, shows who pays whom, what is different about the API calls, and the three requests and responses behind the send.
 
+It calls Nuvion through the [Nuvion Node SDK](https://github.com/umohpyro/nuvion-node) ([`@umohpyro/nuvion`](https://www.npmjs.com/package/@umohpyro/nuvion), unofficial).
+
 > Independent demo. Sandbox only, no real payments. Not financial advice. Use fake details only. See the app's `/privacy` page.
 
 **Live demo:** https://mercato.umoh.name.ng
@@ -30,10 +32,6 @@ npm run dev
 Open http://localhost:3000, go to **Setup**, and enter your sandbox values once: the parent's API key, Northwind's API key (only for the last scenario), and for each party its name, account ID, account number (`nuvion_ban`) and, for sellers, entity ID. A scenario unlocks when everything it needs is filled in.
 
 The keys and IDs live in `sessionStorage`, so they stay in your browser tab and are gone when you close it. The route handler uses a key only to call Nuvion for that request. It does not log or store it.
-
-| Variable | Description |
-|---|---|
-| `NUVION_BASE_URL` | Optional. Defaults to `https://api.nuvion.dev`. |
 
 ## What a send does
 
